@@ -2,79 +2,79 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>무선 요금제 구간표</title>
 <meta name="description" content="통신사별 무선 요금제와 정책 구간, 월정액 조회">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#003a6a">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-/* 색은 로고의 남색(--navy)·하늘색(--sky)과 그 사이 단계만 쓴다 */
-:root{--navy:#003a6a;--blue:#1c76b5;--sky:#30a9e0;--ice:#a9d6ef;--p1:#eaf4fb;--p2:#f3f8fc;--ink:#14263a;--sub:#5f6f82;--line:#e6ebf1;--shadow:0 1px 2px #0a28460d,0 4px 16px #0a28460d}
+/* 파란색(--pri)은 오래 봐도 눈이 편하게 채도를 낮춘 색, 나머지는 회색 계열 */
+:root{--pri:#3e6bb5;--prid:#2f5593;--pw:#edf2f9;--pw2:#dfe8f4;--ink:#1f2937;--sub:#6b7686;--line:#e9edf2;--soft:#f6f8fa;--bd:#dde3ea}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:#f3f5f9;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans','Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+body{margin:0;color-scheme:light;background:#f4f6f8;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans','Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none}button{cursor:pointer;padding:0;text-align:left}
-h1,h2,h3,p{margin:0}h2{font-size:16px;font-weight:600}[hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-/* 틀: 왼쪽 고정 메뉴 + 본문 */
-#app{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
-aside{position:sticky;top:0;height:100vh;background:var(--navy);color:#fff;padding:14px 14px 20px;display:flex;flex-direction:column;overflow-y:auto}
-.logo{background:#fff;border-radius:12px;padding:16px}.logo img{display:block;width:138px;height:auto;margin:0 auto}
-aside h2{font-size:15px;font-weight:500;text-align:center;color:#c3dcee;margin:14px 0 14px;padding-bottom:14px;border-bottom:1px solid #ffffff24}
-nav{display:grid;gap:6px}
-nav button{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 12px;border-radius:12px;color:#fff}
-nav button i{flex:none;width:40px;height:36px;border-radius:9px;display:grid;place-items:center;background:#ffffff1f;font-style:normal;font-weight:700;font-size:13px}
-nav button b{display:block;font-size:15px;font-weight:600;line-height:1.35}nav button small{display:block;font-size:12.5px;color:#b5cfe2;line-height:1.35}
-nav button:hover{background:#ffffff14}nav button[aria-pressed=true]{background:#fff}nav button[aria-pressed=true] i{background:var(--navy);color:#fff}nav button[aria-pressed=true] b{color:var(--navy)}nav button[aria-pressed=true] small{color:var(--sub)}
-aside p{margin-top:auto;padding:18px 8px 0;font-size:12.5px;color:#b5cfe2}
-main{padding:28px 32px 48px;max-width:1264px;width:100%}
+h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+/* 왼쪽 메뉴 */
+#app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--line);padding:32px 16px 22px;display:flex;flex-direction:column;overflow-y:auto}
+.logo img{display:block;width:128px;height:auto;margin-left:12px}
+aside h2{font-size:13px;font-weight:500;color:var(--sub);margin:44px 0 8px 12px}
+nav{display:grid;gap:2px}
+nav button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 12px;border-radius:8px;font-weight:500;color:#465163}
+nav small{font-size:13px;font-weight:400;color:var(--sub)}
+nav button:hover{background:var(--soft)}nav button[aria-pressed=true]{background:var(--pw);color:var(--prid);font-weight:650}nav [aria-pressed=true] small{color:var(--pri)}
+aside p{margin-top:auto;padding:18px 12px 0;font-size:12.5px;color:var(--sub)}
+/* 제목 줄 */
+main{padding:30px 32px 48px;max-width:1264px;width:100%}
 .ttl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:20px}
-h1{font-size:25px;line-height:1.3;font-weight:700;letter-spacing:-.03em}#basis{font-size:14px;color:var(--sub);margin-top:2px}
-.ctl{display:flex;flex-wrap:wrap;gap:10px}
-.find{position:relative;width:300px;color:var(--sub)}.find svg{position:absolute;left:14px;top:13px;width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;pointer-events:none}
-.find input{width:100%;height:46px;border-radius:12px;border:1px solid #dbe2ea;background:#fff;color:var(--ink);font-size:16px;padding:0 46px 0 42px;appearance:none;-webkit-appearance:none}.find input::placeholder{color:var(--sub);opacity:1}.find input::-webkit-search-cancel-button{display:none}
-#clr{position:absolute;right:1px;top:1px;width:44px;height:44px;text-align:center;font-size:20px}
-.mon{display:flex;height:46px;border-radius:12px;border:1px solid #dbe2ea;background:#fff}
-.mon button{width:44px;text-align:center;font-size:20px;color:var(--navy)}.mon button:disabled{opacity:.25;cursor:default}
+h1{font-size:24px;line-height:1.3;font-weight:650;letter-spacing:-.03em}#basis{font-size:14px;color:var(--sub);margin-top:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.mon,.find input,#sort{height:46px;border:1px solid var(--bd);border-radius:10px;background:#fff}
+.mon{display:flex}.mon button{width:44px;text-align:center;font-size:20px;color:var(--pri)}.mon button:disabled{color:#c3cad3;cursor:default}
 .mon select{appearance:none;-webkit-appearance:none;font-weight:600;padding:0 2px;text-align:center;text-align-last:center;cursor:pointer}
-.card{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:20px 22px 10px}
-/* 구간 고르기 */
-#tiers{display:flex;flex-wrap:wrap;gap:8px}#tiers button{min-height:44px;padding:0 15px;border-radius:10px;background:#f1f5f9;font-size:14px;font-weight:600}#tiers button span{font-weight:400;color:var(--sub);margin-left:6px}#tiers button:hover{background:#d8ebf8}#tiers button[aria-pressed=true]{background:var(--navy);color:#fff}#tiers button[aria-pressed=true] span{color:#c3dcee}
-.hd{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}.hd h2{font-size:17px;line-height:44px;letter-spacing:-.02em}.hd h2 span{font-weight:400;color:var(--sub);margin-left:7px;font-size:15px}
-#sort{margin-left:auto;height:44px;flex:none;border-radius:10px;border:1px solid #dbe2ea;background:#fff;padding:0 10px;font-size:14px;cursor:pointer}
+.find{position:relative;width:280px;color:var(--sub)}.find svg{position:absolute;left:14px;top:13px;width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.find input{width:100%;color:var(--ink);font-size:16px;padding:0 46px 0 42px;appearance:none;-webkit-appearance:none}.find input::placeholder{color:var(--sub);opacity:1}.find input::-webkit-search-cancel-button{display:none}
+#clr{position:absolute;right:1px;top:1px;width:44px;height:44px;text-align:center;font-size:20px}
+#sort{padding:0 10px;font-size:14px;cursor:pointer}
+/* 카드 + 구간 탭 */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 24px 8px}
+#tiers{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px;border-bottom:1px solid var(--line)}#tiers::-webkit-scrollbar{display:none}
+#tiers button{flex:none;min-height:54px;padding-top:2px;border-bottom:2px solid transparent;font-weight:500;color:var(--sub);white-space:nowrap}#tiers button:focus-visible{outline-offset:-3px}
+#tiers span{font-size:13px;font-weight:400;margin-left:5px;color:var(--sub)}#tiers button:hover{color:var(--ink)}#tiers [aria-pressed=true]{color:var(--prid);font-weight:650;border-bottom-color:var(--pri)}#tiers [aria-pressed=true] span{color:var(--pri)}
 /* 표: 요금제 | 월정액 | 선택약정 | 정책 구간 | (KT) 스쿨덤 구간 */
-.r,.th{display:grid;grid-template-columns:minmax(0,1fr) 128px 150px;gap:6px 24px;align-items:center;padding:0 16px}
-.y1 :is(.r,.th){grid-template-columns:minmax(0,1fr) 128px 110px 150px}.k1 :is(.r,.th){grid-template-columns:minmax(0,1fr) 128px 136px 150px}
-.y1.k1 :is(.r,.th){grid-template-columns:minmax(0,1fr) 120px 100px 130px 140px}
-.th{font-size:13px;color:var(--sub);background:var(--p2);border-radius:10px;min-height:42px}.th .c{text-align:center}.th .e{text-align:right}
-body:not(.none) .co{font-size:17px;font-weight:600;padding:26px 16px 8px}
-.r{padding-block:13px;list-style:none;border-bottom:1px solid var(--line)}#list>.r:last-child,#list>details:last-child>.r{border-bottom:0}.r.f{border-top:2px solid var(--ice)}#list>.r.f:first-child,.co+.r.f,.co+details>.r.f,#list>details:first-child>.r.f{border-top:0}
-.n b{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em}.n small{display:block;font-size:13px;line-height:1.5;color:var(--sub)}
-.o{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.o span{background:var(--p1);border-radius:8px;padding:2px 9px;font-size:13px}.o span b{display:inline;font-size:13px;margin-left:5px;color:var(--navy);letter-spacing:0}
+.r,.th{display:grid;grid-template-columns:minmax(0,1fr) 128px 150px;gap:6px 24px;align-items:center}
+.y1 :is(.r,.th){grid-template-columns:minmax(0,1fr) 128px 110px 150px}.k1 :is(.r,.th){grid-template-columns:minmax(0,1fr) 128px 136px 150px}.y1.k1 :is(.r,.th){grid-template-columns:minmax(0,1fr) 120px 100px 130px 140px}
+.th{font-size:13px;color:var(--sub);min-height:46px;border-bottom:1px solid var(--line)}.th .c{text-align:center}.th .e{text-align:right}
+.co{font-size:16px;font-weight:650;color:var(--prid);padding:26px 0 6px}
+.r{padding-block:14px;list-style:none;border-bottom:1px solid var(--line)}#list>.r:last-child,#list>details:last-child>.r{border-bottom:0}
+.n b{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em}.n small{display:block;font-size:13px;color:var(--sub)}
+.o{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.o span{background:#f1f4f7;border-radius:6px;padding:2px 8px;font-size:13px;color:#465163}.o b{display:inline;font-size:13px;margin-left:5px;color:var(--ink);letter-spacing:0}
 .y,.p{text-align:right;white-space:nowrap}.y{font-size:14px;color:var(--sub)}.p{font-size:16px;font-weight:600}.p i{display:block;font-style:normal}
-.t{text-align:center}.t b{display:inline-block;min-width:104px;border-radius:11px;padding:8px 12px;font-size:15px;line-height:1.2;font-weight:650;white-space:nowrap;background:var(--navy);color:#fff}
-.t.a b{background:var(--p1);color:var(--navy)}.t.a.d b{background:var(--sky);color:#00233f}
+.t{text-align:center}.t b{display:inline-block;min-width:100px;border-radius:8px;padding:8px 12px;line-height:1.2;font-weight:650;white-space:nowrap;background:var(--pw2);color:var(--prid)}
+.t.a b{background:none;color:var(--sub);font-weight:500}.t.a.d b{background:var(--pri);color:#fff;font-weight:600}
 summary{cursor:pointer}summary::-webkit-details-marker{display:none}
-.m{display:inline-flex;align-items:center;gap:8px;margin-top:4px;color:var(--blue);font-size:13px;font-weight:600}.m::after{content:"";width:6px;height:6px;border:solid;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}[open] .m::after{transform:translateY(1px) rotate(225deg)}
-@media(hover:hover){.r:hover{background:var(--p2)}}details[open]>.r{background:var(--p2)}
-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px 20px;margin:0;padding:18px 16px 22px;border-bottom:1px solid var(--line)}dt{font-size:13px;color:var(--sub)}dd{margin:1px 0 0;font-weight:500}
-.msg{padding:70px 16px;text-align:center;color:var(--sub)}.msg button{display:block;margin:16px auto 0;min-height:44px;padding:0 20px;border-radius:14px;background:var(--navy);color:#fff;font-weight:600}
-
-body.q #tiers,body:not(.q) .hd h2,body.none .th{display:none}body:is(.wait,.err) :is(.hd,.th,.ctl){display:none}
-@media(max-width:1000px){#app{grid-template-columns:196px minmax(0,1fr)}main{padding:24px 20px 40px}.ctl{width:100%}.find{flex:1}}
-@media(max-width:760px){#app{display:block}main{padding:18px 16px 100px}
-aside{position:fixed;z-index:5;inset:auto 0 0;height:auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}aside :is(.logo,h2,p){display:none}
-nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav button{min-height:46px;padding:0;justify-content:center;border-radius:10px}nav button :is(i,small){display:none}nav button b{font-size:16px}
-h1{font-size:22px}.ttl{margin-bottom:14px}.mon{width:100%;justify-content:space-between}.find{flex:none;width:100%}
-.card{padding:14px 16px 6px}.hd{display:block;margin-bottom:4px}#tiers{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px}#tiers::-webkit-scrollbar{display:none}#tiers button{flex:none}#sort{margin:0;width:100%}
-.th{display:none}#tb#tb .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:15px 0;align-items:start}#tb .n{grid-column:1;grid-row:1/span 4}.p{grid-column:2}.y{grid-column:2;font-size:13px}.y::before{content:"약정 "}.y:empty{display:none}.t{grid-column:2;text-align:right;margin-top:3px}.t b{min-width:86px;text-align:center;font-size:14px;padding:7px 9px}
-#tb#tb.k1 .r{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#tb.k1 .n{grid-column:1/-1;grid-row:1;padding-right:112px}.k1 .p{position:absolute;right:0;top:15px}.k1 .r{position:relative}#tb.k1 :is(.t,.y){grid-column:auto;margin:0;text-align:left}.k1 .t b{display:block}.k1 .t::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub);margin-bottom:3px}.t:empty{display:none}
-body:not(.none) .co{padding-inline:0}dl{padding-inline:0;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.m{display:inline-flex;align-items:center;gap:8px;margin-top:4px;color:var(--pri);font-size:13px;font-weight:500}.m::after{content:"";width:6px;height:6px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}[open] .m::after{transform:translateY(1px) rotate(225deg)}
+@media(hover:hover){summary:hover .n b{color:var(--prid)}}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px 20px;margin:12px 0;padding:16px 18px;background:var(--soft);border-radius:10px}dt{font-size:13px;color:var(--sub)}dd{margin:1px 0 0;font-weight:500}
+.msg{padding:70px 16px;text-align:center;color:var(--sub)}.msg button{display:block;margin:16px auto 0;min-height:44px;padding:0 20px;border-radius:10px;background:var(--pri);color:#fff;font-weight:600}
+body.q #tiers,body.none .th{display:none}body:is(.wait,.err) :is(#tiers,.th,.ctl){display:none}
+@media(max-width:1100px){#app{grid-template-columns:176px minmax(0,1fr)}main{padding:24px 20px 40px}.ctl{width:100%}.find{flex:1}}
+@media(max-width:760px){#app{display:block}main{padding:18px 16px 96px}
+aside{position:fixed;z-index:5;inset:auto 0 0;height:auto;border:0;border-top:1px solid var(--line);padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px))}aside :is(.logo,h2,p){display:none}
+nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}nav button{padding:0;justify-content:center;font-size:16px}nav small{display:none}
+h1{font-size:22px}.ttl{margin-bottom:14px}.mon{flex:1 1 150px;justify-content:space-between}#sort{flex:none;width:122px}.find{order:-1;flex:none;width:100%}
+.card{padding:0 16px 6px}#tiers{gap:22px;margin:0 -16px;padding:0 16px}
+.th{display:none}#tb#tb .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:15px 0;align-items:start}#tb .n{grid-column:1;grid-row:1/span 4}.p{grid-column:2}.y{grid-column:2;font-size:13px}.y::before{content:"약정 "}.y:empty,.t:empty{display:none}.t{grid-column:2;text-align:right;margin-top:3px}.t b{min-width:86px;text-align:center;font-size:14px;padding:7px 9px}
+#tb#tb.k1 .r{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:relative}#tb.k1 .n{grid-column:1/-1;grid-row:1;padding-right:112px}.k1 .p{position:absolute;right:0;top:15px}#tb.k1 :is(.t,.y){grid-column:auto;margin:0;text-align:left}.k1 .t b{display:block}.k1 .t.a:not(.d) b{background:var(--soft)}.k1 .t::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub);margin-bottom:3px}
+dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body class="wait">
-<div id="app"><aside><div class="logo"><img src="logo.png" alt="WAVENET"></div><h2>무선 요금제 구간표</h2><nav id="tabs" aria-label="통신사"></nav><p>월정액은 부가세 포함 금액입니다.</p></aside>
+<div id="app"><aside><div class="logo"><img src="logo.png" alt="WAVENET"></div><h2>무선 요금제</h2><nav id="tabs" aria-label="통신사"></nav><p>월정액은 부가세 포함 금액입니다.</p></aside>
 <main>
-<div class="ttl"><div><h1 id="h1">무선 요금제 구간표</h1><p id="basis"></p></div><div class="ctl">
+<div class="ttl"><div><h1 id="h1">무선 요금제 구간표</h1><p id="basis" aria-live="polite"></p></div><div class="ctl">
 <div class="mon" id="mon"><button id="mp" aria-label="이전 달">‹</button><select id="mo" aria-label="정책 월"></select><button id="mn" aria-label="다음 달">›</button></div>
-<div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="q" type="search" autocomplete="off" aria-label="4개 통신사 요금제 검색" placeholder="요금제명 또는 금액 검색"><button id="clr" aria-label="검색어 지우기" hidden>×</button></div></div></div>
-<section class="card"><div class="hd"><h2 id="info" aria-live="polite"></h2><div id="tiers" role="group" aria-label="정책 구간 선택"></div><select id="sort" aria-label="정렬"><option value="0">구간 순서</option><option value="1">월정액 낮은순</option><option value="2">월정액 높은순</option></select></div>
+<div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="q" type="search" autocomplete="off" aria-label="4개 통신사 요금제 검색" placeholder="요금제명 또는 금액 검색"><button id="clr" aria-label="검색어 지우기" hidden>×</button></div>
+<select id="sort" aria-label="정렬"><option value="0">구간 순서</option><option value="1">월정액 낮은순</option><option value="2">월정액 높은순</option></select></div></div>
+<section class="card"><div id="tiers" role="group" aria-label="정책 구간 선택"></div>
 <div id="tb"><div class="th" id="th"></div><div id="list"><p class="msg">요금제를 불러오는 중입니다.</p></div></div></section>
 </main></div>
 <script>{
@@ -97,15 +97,15 @@ const hit=r=>S.q.trim().split(/\s+/).filter(Boolean).every(w=>{const z=nz(w);if(
 const num=v=>v.toLocaleString('ko-KR');
 const fam=R=>{const G=new Map();for(const r of R){const id=[r.b||r.n,r.t,r.s].join('|');G.has(id)?G.get(id).push(r):G.set(id,[r])}
  return [...G.values()].map(v=>{const P=v.map(r=>r.p).filter(Boolean);return{v,lo:P.length?Math.min(...P):0,hi:P.length?Math.max(...P):0}})};
-// f: 구간이 바뀌는 첫 줄, Y/A: 선택약정·KT 추가 구간 칸을 보일지
-const row=({v,lo,hi},f,Y,A)=>{const r=v[0],many=lo!==hi,m=(r.m||[]).join(' · '),opt=v.some(e=>e.o);
+// Y/A: 선택약정·KT 추가 구간 칸을 보일지
+const row=({v,lo,hi},Y,A)=>{const r=v[0],many=lo!==hi,m=(r.m||[]).join(' · '),opt=v.some(e=>e.o);
  const a=`<div class="n"><b>${esc(r.b||r.n)}</b>${m?`<small>${esc(m)}</small>`:''}${opt?`<div class="o">${v.map(e=>{const d=(e.m||[]).filter(z=>!(r.m||[]).includes(z)).join(', ');return `<span>${esc(e.o||'기본')}${many?`<b>${e.p?num(e.p):'확인 중'}</b>`:''}${d?` (${esc(d)})`:''}</span>`}).join('')}</div>`:''}${r.x?'<span class="m">상세 혜택</span>':''}</div>
-<div class="p">${!hi?'확인 중':many?`<i>${num(lo)}</i><i>~ ${num(hi)}원</i>`:num(hi)+'원'}</div>${Y?`<div class="y">${r.y?num(r.y)+'원':''}</div>`:''}<div class="t" data-l="${r.s?'일반':'정책 구간'}"><b>${esc(r.t)}</b></div>${A?`<div class="t a${r.s!==r.t?' d':''}" data-l="스쿨덤·65+·75+덤">${r.s?`<b>${esc(r.s)}</b>`:''}</div>`:''}`,c='r'+(f?' f':'');
+<div class="p">${!hi?'확인 중':many?`<i>${num(lo)}</i><i>~ ${num(hi)}원</i>`:num(hi)+'원'}</div>${Y?`<div class="y">${r.y?num(r.y)+'원':''}</div>`:''}<div class="t" data-l="${r.s?'일반':'정책 구간'}"><b>${esc(r.t)}</b></div>${A?`<div class="t a${r.s!==r.t?' d':''}" data-l="스쿨덤·65+·75+덤">${r.s?`<b>${esc(r.s)}</b>`:''}</div>`:''}`,c='r';
  return r.x?`<details><summary class="${c}">${a}</summary><dl>${r.x.map(e=>`<div><dt>${esc(e[0])}</dt><dd>${esc(e[1])}</dd></div>`).join('')}</dl></details>`:`<div class="${c}">${a}</div>`};
 function draw(){
  if(!K.length)return;
  const Q=!!S.q.trim(),c=S.c;$('clr').hidden=!S.q;$('sort').value=S.sort;$('h1').textContent=Q?'요금제 검색':D[c].name+' 요금제별 정책 구간';
- $('tabs').innerHTML=K.map(k=>`<button data-k="${k}" aria-pressed="${k===c&&!Q}"><i>${D[k].rows.length}</i><span><b>${D[k].name}</b><small>${esc(D[k].date)}</small></span></button>`).join('');
+ $('tabs').innerHTML=K.map(k=>`<button data-k="${k}" aria-pressed="${k===c&&!Q}">${D[k].name}<small>${D[k].rows.length}</small></button>`).join('');
  const T=D[c].order.map(t=>[t,D[c].rows.filter(r=>r.t===t).length]).filter(e=>e[1]);if(!T.some(e=>e[0]===S.t))S.t='';
  const sc=$('tiers').scrollLeft;$('tiers').innerHTML=[['',D[c].rows.length],...T].map(([t,n])=>`<button data-t="${esc(t)}" aria-pressed="${t===S.t}">${t?esc(t):'모든 구간'}<span>${n}</span></button>`).join('');$('tiers').scrollLeft=sc;
  const ks=Q?K:[c],G=ks.map(k=>[k,D[k].rows.filter(r=>Q?hit(r):!S.t||r.t===S.t)]).filter(g=>g[1].length),all=G.flatMap(g=>g[1]),Y=all.some(r=>r.y),A=all.some(r=>r.s);
@@ -113,11 +113,10 @@ function draw(){
  for(const [k,R] of G){let f=D[k].order.flatMap(t=>fam(R.filter(r=>r.t===t)));
   if(S.sort!=='0')f.sort((a,b)=>S.sort==='1'?a.lo-b.lo:b.hi-a.hi);
   if(Q)h+=`<h3 class="co">${D[k].name}</h3>`;
-  h+=f.map((e,i)=>row(e,S.sort==='0'&&(!i||f[i-1].v[0].t!==e.v[0].t),Y,A)).join('')}
+  h+=f.map(e=>row(e,Y,A)).join('')}
  document.body.className=(Q?'q':'')+(h?'':' none');$('tb').className=(Y?'y1 ':'')+(A?'k1':'');
  $('th').innerHTML=`<span>요금제</span><span class="e">월정액</span>${Y?'<span class="e">선택약정</span>':''}<span class="c">${A&&!Q?'정책 구간 (일반)':'정책 구간'}</span>${A?'<span class="c">스쿨덤·65+·75+덤</span>':''}`;
  $('basis').textContent=Q?label(month)+' · KT, SK, LG, SKY 전체에서 찾은 결과':D[c].date+' · '+(S.t?S.t+' ':'')+'요금제 '+all.length+'개';
- $('info').innerHTML=(Q?'검색 결과':D[c].name+(S.t?' '+esc(S.t):'')+' 요금제')+`<span>${all.length}개</span>`;
  $('list').innerHTML=h||'<p class="msg">찾는 요금제가 없습니다. 검색어를 줄여 보세요.</p>';
 }
 const go=c=>{if(c!==S.c)S.t='';S.c=c;if(S.q){S.q='';$('q').value=''}draw()},setQ=v=>{S.q=v;draw()},on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b)});
@@ -126,7 +125,8 @@ $('clr').addEventListener('click',()=>{$('q').value='';setQ('');$('q').focus()})
 on('tabs',b=>{const k=b.dataset.k;go(k);$('tiers').scrollLeft=0;mark();$('tabs').querySelector(`[data-k=${k}]`).focus({preventScroll:true})});
 on('tiers',b=>{const t=b.dataset.t;S.t=S.t===t?'':t;draw();[...$('tiers').children].find(x=>x.dataset.t===t)?.focus({preventScroll:true})});
 $('sort').addEventListener('change',e=>{S.sort=e.target.value;draw()});
-const label=m=>`${m.slice(0,4)}년 ${+m.slice(5)}월`,mark=()=>{try{history.replaceState(null,'','#'+S.c+'-'+month)}catch{}};
+// 원본 표의 '37K 미만*' 별표는 설명이 없어 화면에서만 뺀다
+const cl=t=>t.replace(/\*$/,''),label=m=>`${m.slice(0,4)}년 ${+m.slice(5)}월`,mark=()=>{try{history.replaceState(null,'','#'+S.c+'-'+month)}catch{}};
 async function get(p){const r=await fetch(URL_+p,{headers:{apikey:KEY},cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()}
 function fail(){document.body.classList.add('err');$('list').innerHTML='<p class="msg">요금제를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.<button id="again">다시 불러오기</button></p>';$('again').onclick=init}
 let sheets=[];
@@ -134,8 +134,8 @@ async function openMonth(m){const no=++loadNo;
  try{const P=await get('rateplan_plans?select=carrier,name,tier,tier_alt,price,contract_price,notes,detail&month=eq.'+m+'&order=carrier,sort');if(no!==loadNo)return;
   month=m;D={};
   for(const k of Object.keys(NAME)){const h=sheets.find(x=>x.month===m&&x.carrier===k),R=P.filter(r=>r.carrier===k);if(!h||!R.length)continue;
-   const rows=R.map(r=>prep(k,{n:r.name,t:r.tier,s:r.tier_alt,p:r.price,y:r.contract_price,m:r.notes.length?r.notes:null,x:r.detail.length?r.detail:null}));
-   D[k]={name:NAME[k],date:h.basis,rows,order:[...new Set([...h.tiers,...rows.flatMap(r=>[r.t,r.s]).filter(Boolean)])]}}
+   const rows=R.map(r=>prep(k,{n:r.name,t:cl(r.tier),s:r.tier_alt&&cl(r.tier_alt),p:r.price,y:r.contract_price,m:r.notes.length?r.notes:null,x:r.detail.length?r.detail:null}));
+   D[k]={name:NAME[k],date:h.basis,rows,order:[...new Set([...h.tiers.map(cl),...rows.flatMap(r=>[r.t,r.s]).filter(Boolean)])]}}
   K=Object.keys(D);if(!K.length)return fail();if(!D[S.c])S.c=K[0];
   const i=M.indexOf(m);$('mon').hidden=false;$('mo').innerHTML=M.map(x=>`<option value="${esc(x)}">${esc(label(x))}</option>`).join('');$('mo').value=m;$('mp').disabled=i>=M.length-1;$('mn').disabled=i<=0;
   document.body.classList.remove('err');mark();draw()}catch(e){if(no===loadNo)fail()}}
