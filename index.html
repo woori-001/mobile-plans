@@ -2,28 +2,28 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>무선 요금제 구간표</title>
 <meta name="description" content="통신사별 무선 요금제와 정책 구간, 월정액 조회">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#3a65ad">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-/* 파란색(--pri)은 오래 봐도 눈이 편하게 채도를 낮춘 색, 나머지는 회색 계열 */
-:root{--pri:#3e6bb5;--prid:#2f5593;--pw:#edf2f9;--pw2:#dfe8f4;--ink:#1f2937;--sub:#6b7686;--line:#e9edf2;--soft:#f6f8fa;--bd:#dde3ea}
+/* 파란색(--pri)은 오래 봐도 눈이 편하게 채도를 낮춘 색, 나머지도 같은 파란 계열 */
+:root{--pri:#3a65ad;--prid:#2b5090;--pw:#eaf1fa;--pw2:#dbe7f6;--ink:#1b2b42;--sub:#5f6f86;--line:#e2e9f2;--soft:#f3f7fc;--bd:#d3deec}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:#f4f6f8;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans','Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+body{margin:0;color-scheme:light;background:#e8eff8;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans','Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none}button{cursor:pointer;padding:0;text-align:left}
 h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 /* 왼쪽 메뉴 */
 #app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
-aside{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--line);padding:32px 16px 22px;display:flex;flex-direction:column;overflow-y:auto}
+aside{position:sticky;top:0;height:100vh;background:var(--pri);padding:32px 16px 22px;display:flex;flex-direction:column;overflow-y:auto}
 .logo img{display:block;width:128px;height:auto;margin-left:12px}
-aside h2{font-size:13px;font-weight:500;color:var(--sub);margin:44px 0 8px 12px}
+aside h2{font-size:13px;font-weight:500;color:#cbdaf0;margin:44px 0 8px 12px}
 nav{display:grid;gap:2px}
-nav button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 12px;border-radius:8px;font-weight:500;color:#465163}
-nav small{font-size:13px;font-weight:400;color:var(--sub)}
-nav button:hover{background:var(--soft)}nav button[aria-pressed=true]{background:var(--pw);color:var(--prid);font-weight:650}nav [aria-pressed=true] small{color:var(--pri)}
-aside p{margin-top:auto;padding:18px 12px 0;font-size:12.5px;color:var(--sub)}
+nav button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 12px;border-radius:8px;font-weight:500;color:#fff}
+nav small{font-size:13px;font-weight:400;color:#cbdaf0}
+nav button:hover{background:#ffffff1f}nav button[aria-pressed=true]{background:#fff;color:var(--prid);font-weight:650}nav [aria-pressed=true] small{color:var(--pri)}
+aside p{margin-top:auto;padding:18px 12px 0;font-size:12.5px;color:#cbdaf0}
 /* 제목 줄 */
 main{padding:30px 32px 48px;max-width:1264px;width:100%}
 .ttl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:20px}
@@ -37,21 +37,21 @@ h1{font-size:24px;line-height:1.3;font-weight:650;letter-spacing:-.03em}#basis{f
 #clr{position:absolute;right:1px;top:1px;width:44px;height:44px;text-align:center;font-size:20px}
 #sort{padding:0 10px;font-size:14px;cursor:pointer}
 /* 카드 + 구간 탭 */
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 24px 8px}
+.card{background:#fff;border-radius:14px;padding:0 24px 8px;box-shadow:0 2px 14px #2b50901a}
 #tiers{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px;border-bottom:1px solid var(--line)}#tiers::-webkit-scrollbar{display:none}
 #tiers button{flex:none;min-height:54px;padding-top:2px;border-bottom:2px solid transparent;font-weight:500;color:var(--sub);white-space:nowrap}#tiers button:focus-visible{outline-offset:-3px}
 #tiers span{font-size:13px;font-weight:400;margin-left:5px;color:var(--sub)}#tiers button:hover{color:var(--ink)}#tiers [aria-pressed=true]{color:var(--prid);font-weight:650;border-bottom-color:var(--pri)}#tiers [aria-pressed=true] span{color:var(--pri)}
 /* 표: 요금제 | 월정액 | 선택약정 | 정책 구간 | (KT) 스쿨덤 구간 */
 .r,.th{display:grid;grid-template-columns:minmax(0,1fr) 128px 150px;gap:6px 24px;align-items:center}
 .y1 :is(.r,.th){grid-template-columns:minmax(0,1fr) 128px 110px 150px}.k1 :is(.r,.th){grid-template-columns:minmax(0,1fr) 128px 136px 150px}.y1.k1 :is(.r,.th){grid-template-columns:minmax(0,1fr) 120px 100px 130px 140px}
-.th{font-size:13px;color:var(--sub);min-height:46px;border-bottom:1px solid var(--line)}.th .c{text-align:center}.th .e{text-align:right}
+.th{font-size:13px;font-weight:600;color:var(--prid);min-height:42px;background:var(--pw);margin:0 -24px;padding:0 24px}.th .c{text-align:center}.th .e{text-align:right}
 .co{font-size:16px;font-weight:650;color:var(--prid);padding:26px 0 6px}
 .r{padding-block:14px;list-style:none;border-bottom:1px solid var(--line)}#list>.r:last-child,#list>details:last-child>.r{border-bottom:0}
 .n b{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em}.n small{display:block;font-size:13px;color:var(--sub)}
-.o{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.o span{background:#f1f4f7;border-radius:6px;padding:2px 8px;font-size:13px;color:#465163}.o b{display:inline;font-size:13px;margin-left:5px;color:var(--ink);letter-spacing:0}
+.o{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.o span{background:var(--pw);border-radius:6px;padding:2px 8px;font-size:13px;color:#3b5273}.o b{display:inline;font-size:13px;margin-left:5px;color:var(--ink);letter-spacing:0}
 .y,.p{text-align:right;white-space:nowrap}.y{font-size:14px;color:var(--sub)}.p{font-size:16px;font-weight:600}.p i{display:block;font-style:normal}
-.t{text-align:center}.t b{display:inline-block;min-width:100px;border-radius:8px;padding:8px 12px;line-height:1.2;font-weight:650;white-space:nowrap;background:var(--pw2);color:var(--prid)}
-.t.a b{background:none;color:var(--sub);font-weight:500}.t.a.d b{background:var(--pri);color:#fff;font-weight:600}
+.t{text-align:center}.t b{display:inline-block;min-width:100px;border-radius:8px;padding:8px 12px;line-height:1.2;font-weight:650;white-space:nowrap;background:var(--pri);color:#fff}
+.t.a b{background:var(--pw);color:var(--prid);font-weight:600}.t.a.d b{background:#b5dcf2;color:#10405f;font-weight:650}
 summary{cursor:pointer}summary::-webkit-details-marker{display:none}
 .m{display:inline-flex;align-items:center;gap:8px;margin-top:4px;color:var(--pri);font-size:13px;font-weight:500}.m::after{content:"";width:6px;height:6px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}[open] .m::after{transform:translateY(1px) rotate(225deg)}
 @media(hover:hover){summary:hover .n b{color:var(--prid)}}
@@ -60,12 +60,12 @@ dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14
 body.q #tiers,body.none .th{display:none}body:is(.wait,.err) :is(#tiers,.th,.ctl){display:none}
 @media(max-width:1100px){#app{grid-template-columns:176px minmax(0,1fr)}main{padding:24px 20px 40px}.ctl{width:100%}.find{flex:1}}
 @media(max-width:760px){#app{display:block}main{padding:18px 16px 96px}
-aside{position:fixed;z-index:5;inset:auto 0 0;height:auto;border:0;border-top:1px solid var(--line);padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px))}aside :is(.logo,h2,p){display:none}
+aside{position:fixed;z-index:5;inset:auto 0 0;height:auto;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px))}aside :is(.logo,h2,p){display:none}
 nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}nav button{padding:0;justify-content:center;font-size:16px}nav small{display:none}
 h1{font-size:22px}.ttl{margin-bottom:14px}.mon{flex:1 1 150px;justify-content:space-between}#sort{flex:none;width:122px}.find{order:-1;flex:none;width:100%}
 .card{padding:0 16px 6px}#tiers{gap:22px;margin:0 -16px;padding:0 16px}
 .th{display:none}#tb#tb .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:15px 0;align-items:start}#tb .n{grid-column:1;grid-row:1/span 4}.p{grid-column:2}.y{grid-column:2;font-size:13px}.y::before{content:"약정 "}.y:empty,.t:empty{display:none}.t{grid-column:2;text-align:right;margin-top:3px}.t b{min-width:86px;text-align:center;font-size:14px;padding:7px 9px}
-#tb#tb.k1 .r{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:relative}#tb.k1 .n{grid-column:1/-1;grid-row:1;padding-right:112px}.k1 .p{position:absolute;right:0;top:15px}#tb.k1 :is(.t,.y){grid-column:auto;margin:0;text-align:left}.k1 .t b{display:block}.k1 .t.a:not(.d) b{background:var(--soft)}.k1 .t::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub);margin-bottom:3px}
+#tb#tb.k1 .r{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:relative}#tb.k1 .n{grid-column:1/-1;grid-row:1;padding-right:112px}.k1 .p{position:absolute;right:0;top:15px}#tb.k1 :is(.t,.y){grid-column:auto;margin:0;text-align:left}.k1 .t b{display:block}.k1 .t::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub);margin-bottom:3px}
 dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body class="wait">
 <div id="app"><aside><div class="logo"><img src="logo.png" alt="WAVENET"></div><h2>무선 요금제</h2><nav id="tabs" aria-label="통신사"></nav><p>월정액은 부가세 포함 금액입니다.</p></aside>
