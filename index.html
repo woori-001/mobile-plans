@@ -4,71 +4,81 @@
 <meta name="description" content="통신사별 무선 요금제와 정책 구간, 월정액 조회">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#3a65ad">
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-/* 파란색(--pri)은 오래 봐도 눈이 편하게 채도를 낮춘 색, 나머지도 같은 파란 계열 */
-:root{--pri:#3a65ad;--prid:#2b5090;--pw:#eaf1fa;--pw2:#dbe7f6;--ink:#1b2b42;--sub:#5f6f86;--line:#e2e9f2;--soft:#f3f7fc;--bd:#d3deec}
+/* 파란 틀 위에 둥근 판, 그 위에 살짝 떠 있는 카드. 파란색(--pri) 하나만 쓰고 그라데이션은 쓰지 않는다 */
+:root{--pri:#3a65ad;--prid:#2b5090;--bg:#cad6e9;--card:#ffffffe0;--glass:#ffffff80;--edge:#ffffffd9;--well:#eaf0f9;--ink:#1b2b42;--sub:#41516a;--line:#dde5f0;
+--up:0 6px 20px #2b509026;--up2:0 3px 10px #2b50901f;--in:inset 0 1px 4px #2b50901f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:#e8eff8;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans','Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+body{margin:0;color-scheme:light;background:var(--pri);color:var(--ink);font:15px/1.5 'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none}button{cursor:pointer;padding:0;text-align:left}
 h1,h2,h3,p{margin:0}[hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-/* 왼쪽 메뉴 */
-#app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
-aside{position:sticky;top:0;height:100vh;background:var(--pri);padding:32px 16px 22px;display:flex;flex-direction:column;overflow-y:auto}
-.logo img{display:block;width:128px;height:auto;margin-left:12px}
-aside h2{font-size:13px;font-weight:500;color:#cbdaf0;margin:44px 0 8px 12px}
-nav{display:grid;gap:2px}
-nav button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 12px;border-radius:8px;font-weight:500;color:#fff}
-nav small{font-size:13px;font-weight:400;color:#cbdaf0}
-nav button:hover{background:#ffffff1f}nav button[aria-pressed=true]{background:#fff;color:var(--prid);font-weight:650}nav [aria-pressed=true] small{color:var(--pri)}
-aside p{margin-top:auto;padding:18px 12px 0;font-size:12.5px;color:#cbdaf0}
-/* 제목 줄 */
-main{padding:30px 32px 48px;max-width:1264px;width:100%}
-.ttl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:20px}
-h1{font-size:24px;line-height:1.3;font-weight:650;letter-spacing:-.03em}#basis{font-size:14px;color:var(--sub);margin-top:2px}
-.ctl{display:flex;flex-wrap:wrap;gap:8px}
-.mon,.find input,#sort{height:46px;border:1px solid var(--bd);border-radius:10px;background:#fff}
-.mon{display:flex}.mon button{width:44px;text-align:center;font-size:20px;color:var(--pri)}.mon button:disabled{color:#c3cad3;cursor:default}
-.mon select{appearance:none;-webkit-appearance:none;font-weight:600;padding:0 2px;text-align:center;text-align-last:center;cursor:pointer}
-.find{position:relative;width:280px;color:var(--sub)}.find svg{position:absolute;left:14px;top:13px;width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;pointer-events:none}
-.find input{width:100%;color:var(--ink);font-size:16px;padding:0 46px 0 42px;appearance:none;-webkit-appearance:none}.find input::placeholder{color:var(--sub);opacity:1}.find input::-webkit-search-cancel-button{display:none}
-#clr{position:absolute;right:1px;top:1px;width:44px;height:44px;text-align:center;font-size:20px}
-#sort{padding:0 10px;font-size:14px;cursor:pointer}
-/* 카드 + 구간 탭 */
-.card{background:#fff;border-radius:14px;padding:0 24px 8px;box-shadow:0 2px 14px #2b50901a}
-#tiers{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px;border-bottom:1px solid var(--line)}#tiers::-webkit-scrollbar{display:none}
-#tiers button{flex:none;min-height:54px;padding-top:2px;border-bottom:2px solid transparent;font-weight:500;color:var(--sub);white-space:nowrap}#tiers button:focus-visible{outline-offset:-3px}
-#tiers span{font-size:13px;font-weight:400;margin-left:5px;color:var(--sub)}#tiers button:hover{color:var(--ink)}#tiers [aria-pressed=true]{color:var(--prid);font-weight:650;border-bottom-color:var(--pri)}#tiers [aria-pressed=true] span{color:var(--pri)}
-/* 표: 요금제 | 월정액 | 선택약정 | 정책 구간 | (KT) 스쿨덤 구간 */
-.r,.th{display:grid;grid-template-columns:minmax(0,1fr) 128px 150px;gap:6px 24px;align-items:center}
-.y1 :is(.r,.th){grid-template-columns:minmax(0,1fr) 128px 110px 150px}.k1 :is(.r,.th){grid-template-columns:minmax(0,1fr) 128px 136px 150px}.y1.k1 :is(.r,.th){grid-template-columns:minmax(0,1fr) 120px 100px 130px 140px}
-.th{font-size:13px;font-weight:600;color:var(--prid);min-height:42px;background:var(--pw);margin:0 -24px;padding:0 24px}.th .c{text-align:center}.th .e{text-align:right}
-.co{font-size:16px;font-weight:650;color:var(--prid);padding:26px 0 6px}
-.r{padding-block:14px;list-style:none;border-bottom:1px solid var(--line)}#list>.r:last-child,#list>details:last-child>.r{border-bottom:0}
-.n b{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em}.n small{display:block;font-size:13px;color:var(--sub)}
-.o{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.o span{background:var(--pw);border-radius:6px;padding:2px 8px;font-size:13px;color:#3b5273}.o b{display:inline;font-size:13px;margin-left:5px;color:var(--ink);letter-spacing:0}
-.y,.p{text-align:right;white-space:nowrap}.y{font-size:14px;color:var(--sub)}.p{font-size:16px;font-weight:600}.p i{display:block;font-style:normal}
-.t{text-align:center}.t b{display:inline-block;min-width:100px;border-radius:8px;padding:8px 12px;line-height:1.2;font-weight:650;white-space:nowrap;background:var(--pri);color:#fff}
-.t.a b{background:var(--pw);color:var(--prid);font-weight:600}.t.a.d b{background:#b5dcf2;color:#10405f;font-weight:650}
-summary{cursor:pointer}summary::-webkit-details-marker{display:none}
-.m{display:inline-flex;align-items:center;gap:8px;margin-top:4px;color:var(--pri);font-size:13px;font-weight:500}.m::after{content:"";width:6px;height:6px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}[open] .m::after{transform:translateY(1px) rotate(225deg)}
-@media(hover:hover){summary:hover .n b{color:var(--prid)}}
-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px 20px;margin:12px 0;padding:16px 18px;background:var(--soft);border-radius:10px}dt{font-size:13px;color:var(--sub)}dd{margin:1px 0 0;font-weight:500}
-.msg{padding:70px 16px;text-align:center;color:var(--sub)}.msg button{display:block;margin:16px auto 0;min-height:44px;padding:0 20px;border-radius:10px;background:var(--pri);color:#fff;font-weight:600}
+:focus{outline:0}.kb :focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+/* 왼쪽 메뉴: 반투명 유리 바 + 네모 타일 */
+#app{display:grid;grid-template-columns:116px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:14px;height:calc(100vh - 28px);margin:14px 12px;padding:22px 9px;display:flex;flex-direction:column;align-items:center;overflow-y:auto;scrollbar-width:none;background:#ffffff29;border:1px solid #ffffff4d;border-radius:28px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+/* 로고 원본에서 앞쪽 심볼만 보이게 자른다 */
+.logo{flex:none;width:46px;height:30px;overflow:hidden}.logo img{display:block;width:180px;height:30px;clip-path:polygon(0 0,25.7% 0,16.7% 100%,0 100%)}
+nav{display:grid;gap:10px;width:100%;margin-top:30px}
+nav button{display:grid;place-content:center;justify-items:center;height:60px;border-radius:18px;font-size:17px;font-weight:600;line-height:1.3;color:#fff;border:1px solid transparent;transition:background .15s}
+nav button:hover{background:#ffffff24}
+nav button[aria-pressed=true]{background:#ffffffeb;border-color:#fff;color:var(--prid);font-weight:700;box-shadow:0 6px 16px #1c376859}
+.kb nav button:focus-visible{outline-color:#fff}
+/* 둥근 판 */
+main{margin:14px 14px 14px 0;padding:34px 40px 48px;background:#ffffffba;border:1px solid #ffffff73;border-radius:32px}
+main>*{max-width:1320px}
+.ttl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-bottom:22px}
+h1{font-size:30px;line-height:38px;font-weight:700;letter-spacing:-.03em}#basis{font-size:14px;color:var(--sub);margin-top:3px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px}
+.mon{display:flex;align-items:center;gap:4px}.mon button{width:44px;height:44px;border-radius:14px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--up2);text-align:center;font-size:21px;line-height:1;color:var(--pri)}.mon button:disabled{color:#7e8fab;box-shadow:none;background:none;border-color:transparent;cursor:default}
+.mon select{height:44px;appearance:none;-webkit-appearance:none;font-size:16px;font-weight:600;padding:0 6px;text-align:center;text-align-last:center;cursor:pointer}
+.find{position:relative;width:290px;color:var(--sub)}.find svg{position:absolute;left:16px;top:13px;width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.find input{width:100%;height:46px;border-radius:16px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--in);color:var(--ink);font-size:16px;padding:0 46px 0 45px;appearance:none;-webkit-appearance:none}.find input::placeholder{color:var(--sub);opacity:1}.find input::-webkit-search-cancel-button{display:none}
+#clr{position:absolute;right:2px;top:1px;width:44px;height:44px;text-align:center;font-size:20px}
+#sort{appearance:none;-webkit-appearance:none;height:46px;padding:0 38px 0 18px;border-radius:16px;box-shadow:var(--up2);font-size:14px;font-weight:500;cursor:pointer;border:1px solid var(--edge);background:var(--glass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%233a65ad' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E") no-repeat right 15px center/12px}
+/* 구간 탭: 스크롤하면 위에 붙고 요금제가 뒤로 비치는 유리 바 (--tb 는 바 높이, 아래 스크립트가 잰다) */
+#tiers{position:sticky;top:10px;z-index:3;display:flex;flex-wrap:wrap;gap:0 26px;margin-bottom:10px;padding:5px 22px;background:#c3d4eda8;border:1px solid var(--edge);border-radius:20px;box-shadow:0 4px 14px #2b509033;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#tiers button{flex:none;min-height:44px;font-size:16px;font-weight:600;color:#33445e;white-space:nowrap;border-bottom:3px solid transparent}
+#tiers span{flex:none;align-self:center;font-size:14px;color:var(--sub);padding-right:20px;border-right:1px solid #9fb0cc;margin-right:-4px}#tiers button:hover{color:var(--ink)}#tiers [aria-pressed=true]{color:var(--prid);font-weight:700;border-bottom-color:var(--pri)}
+/* 구간 카드: 파란 구간 이름표 + 요금제 줄 (요금제 | 제공량·옵션 | 월정액 | 선택약정 | KT 스쿨덤 구간) */
+#tb{--g:140px;--c:minmax(170px,240px) minmax(0,1fr) 112px}
+#tb.y1{--c:minmax(170px,240px) minmax(0,1fr) 112px 100px}#tb.k1{--c:minmax(120px,160px) minmax(0,1fr) 104px 152px}#tb.y1.k1{--c:minmax(120px,180px) minmax(0,1fr) 104px 92px 148px}
+#tb.i0{--c:minmax(0,1fr) 112px;max-width:760px}#tb.i0.y1{--c:minmax(0,1fr) 112px 100px}
+.th,.g{display:grid;grid-template-columns:var(--g) minmax(0,1fr);gap:0 8px;padding:0 14px}
+.th{font-size:13px;font-weight:500;color:var(--sub);padding-block:8px 10px}.th>span{padding-left:16px}
+.th>div,.r{display:grid;grid-template-columns:var(--c);gap:4px 20px;padding:0 16px}.th .e{text-align:right}
+.co{font-size:20px;font-weight:700;padding:20px 0 12px}
+.g{background:var(--card);border:1px solid #fff;border-radius:22px;box-shadow:var(--up);padding-block:14px;margin-bottom:20px}
+.g>h2{position:sticky;top:calc(var(--tb,0px) + 20px);align-self:start;background:var(--pri);color:#fff;border-radius:14px;padding:11px 16px 12px;font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+.g>h2 span{display:block}.g>h2 small{display:block;font-size:13px;font-weight:400;color:#dbe6f6;letter-spacing:0;margin-top:1px}
+.r{padding-block:13px;align-items:baseline;border-radius:14px}.g>div{align-self:center}.g>div>*+*{position:relative}.g>div>*+*::before{content:"";position:absolute;inset:0 16px auto;border-top:1px solid var(--line)}
+.n{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.i{font-size:14px;color:var(--sub)}.i p+p,.i p+ul{margin-top:4px}.i .op{color:#3b4d68}.op span{display:inline-block}
+.i ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:2px 28px}.i li{display:flex;justify-content:space-between;gap:8px;color:#3b4d68}.i li b{font-weight:600;color:var(--ink)}
+.p,.y{text-align:right;white-space:nowrap}.p{font-size:17px;font-weight:700;color:var(--prid);letter-spacing:-.02em}.y{font-size:14px;color:var(--sub)}.p i{display:block;font-style:normal}
+.a,.th .al{padding-left:16px}.a{font-size:14px;color:var(--sub);white-space:nowrap}.a b{font-weight:500}.a.d b{background:#cbe6f7;color:#10405f;border-radius:8px;padding:4px 9px;margin-left:-9px;font-weight:650}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.m{display:inline-flex;align-items:center;gap:7px;margin-left:12px;color:var(--pri);font-size:13px;font-weight:600;white-space:nowrap}.m::after{content:"";width:6px;height:6px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}[open] .m::after{transform:translateY(1px) rotate(225deg)}
+@media(hover:hover){.r:hover{background:#eef3fb}}
+/* 펼친 요금제는 파란 줄로 */
+[open]>.r,[open]>.r:hover{background:var(--prid)}[open]>.r :is(.n,.i,.p,.y,.m){color:#fff}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px 20px;margin:10px 0 12px;padding:18px;background:var(--well);box-shadow:var(--in);border-radius:14px}dt{font-size:13px;color:var(--sub)}dd{margin:1px 0 0;font-weight:500}
+.msg{padding:70px 16px;text-align:center;color:var(--sub)}.msg button{display:block;margin:16px auto 0;min-height:44px;padding:0 20px;border-radius:14px;background:var(--pri);color:#fff;font-weight:600}
 body.q #tiers,body.none .th{display:none}body:is(.wait,.err) :is(#tiers,.th,.ctl){display:none}
-@media(max-width:1100px){#app{grid-template-columns:176px minmax(0,1fr)}main{padding:24px 20px 40px}.ctl{width:100%}.find{flex:1}}
-@media(max-width:760px){#app{display:block}main{padding:18px 16px 96px}
-aside{position:fixed;z-index:5;inset:auto 0 0;height:auto;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px))}aside :is(.logo,h2,p){display:none}
-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}nav button{padding:0;justify-content:center;font-size:16px}nav small{display:none}
-h1{font-size:22px}.ttl{margin-bottom:14px}.mon{flex:1 1 150px;justify-content:space-between}#sort{flex:none;width:122px}.find{order:-1;flex:none;width:100%}
-.card{padding:0 16px 6px}#tiers{gap:22px;margin:0 -16px;padding:0 16px}
-.th{display:none}#tb#tb .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:15px 0;align-items:start}#tb .n{grid-column:1;grid-row:1/span 4}.p{grid-column:2}.y{grid-column:2;font-size:13px}.y::before{content:"약정 "}.y:empty,.t:empty{display:none}.t{grid-column:2;text-align:right;margin-top:3px}.t b{min-width:86px;text-align:center;font-size:14px;padding:7px 9px}
-#tb#tb.k1 .r{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:relative}#tb.k1 .n{grid-column:1/-1;grid-row:1;padding-right:112px}.k1 .p{position:absolute;right:0;top:15px}#tb.k1 :is(.t,.y){grid-column:auto;margin:0;text-align:left}.k1 .t b{display:block}.k1 .t::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub);margin-bottom:3px}
-dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){main{padding:28px 24px 40px}.ctl{width:100%}.find{flex:1}#tb{--g:124px}.th>div,.r{column-gap:14px}.g{padding-inline:12px}}
+/* 휴대폰·좁은 창: 메뉴는 아래로, 구간 이름표는 카드 머리로 */
+@media(max-width:860px){#app{display:block}main{margin:0;padding:24px 16px calc(92px + env(safe-area-inset-bottom,0px));border:0;border-radius:0;min-height:100vh;background:none}body{background:var(--bg)}
+aside{position:fixed;z-index:5;inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px));height:auto;margin:0;padding:6px;border-radius:24px;background:#2b5090c7;border-color:#ffffff59;box-shadow:0 8px 24px #1c376866}.logo{display:none}
+nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0}nav button{height:50px;font-size:16px;border-radius:18px}
+h1{font-size:25px;line-height:32px}.ttl{margin-bottom:12px}.mon{flex:1 1 150px;justify-content:space-between}#sort{flex:none;width:130px}.find{order:-1;flex:none;width:100%}
+#tiers{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:3px 16px;gap:22px;top:8px;border-radius:18px}#tiers::-webkit-scrollbar{display:none}.kb #tiers button:focus-visible{outline-offset:-3px}
+.th{display:none}.g{display:block;padding:0 0 4px;margin-bottom:18px;border-radius:20px}.g>h2{top:calc(var(--tb,0px) + 14px);z-index:1;padding:11px 18px;border-radius:20px 20px 0 0}.g>h2 span{display:flex;justify-content:space-between;align-items:baseline}.co{padding:12px 2px}
+#tb#tb .r{grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;padding:13px 18px}.p{grid-column:2;grid-row:1}.n{grid-column:1;grid-row:1}.i,.a,.y{grid-column:1/-1}.i:empty,.y:empty,.a:empty{display:none}
+.a{padding-left:0}.y{text-align:left}.y::before{content:"선택약정 "}.a::before{content:"스쿨덤·65+·75+덤 "}.a.d b{margin-left:2px}.i ul{gap:3px 24px}
+[open]>.r{border-radius:0}dl{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body class="wait">
-<div id="app"><aside><div class="logo"><img src="logo.png" alt="WAVENET"></div><h2>무선 요금제</h2><nav id="tabs" aria-label="통신사"></nav><p>월정액은 부가세 포함 금액입니다.</p></aside>
+<div id="app"><aside><div class="logo"><img src="logo.png" alt="WAVENET"></div><nav id="tabs" aria-label="통신사"></nav></aside>
 <main>
 <div class="ttl"><div><h1 id="h1">무선 요금제 구간표</h1><p id="basis" aria-live="polite"></p></div><div class="ctl">
 <div class="mon" id="mon"><button id="mp" aria-label="이전 달">‹</button><select id="mo" aria-label="정책 월"></select><button id="mn" aria-label="다음 달">›</button></div>
@@ -97,33 +107,39 @@ const hit=r=>S.q.trim().split(/\s+/).filter(Boolean).every(w=>{const z=nz(w);if(
 const num=v=>v.toLocaleString('ko-KR');
 const fam=R=>{const G=new Map();for(const r of R){const id=[r.b||r.n,r.t,r.s].join('|');G.has(id)?G.get(id).push(r):G.set(id,[r])}
  return [...G.values()].map(v=>{const P=v.map(r=>r.p).filter(Boolean);return{v,lo:P.length?Math.min(...P):0,hi:P.length?Math.max(...P):0}})};
-// Y/A: 선택약정·KT 추가 구간 칸을 보일지
-const row=({v,lo,hi},Y,A)=>{const r=v[0],many=lo!==hi,m=(r.m||[]).join(' · '),opt=v.some(e=>e.o);
- const a=`<div class="n"><b>${esc(r.b||r.n)}</b>${m?`<small>${esc(m)}</small>`:''}${opt?`<div class="o">${v.map(e=>{const d=(e.m||[]).filter(z=>!(r.m||[]).includes(z)).join(', ');return `<span>${esc(e.o||'기본')}${many?`<b>${e.p?num(e.p):'확인 중'}</b>`:''}${d?` (${esc(d)})`:''}</span>`}).join('')}</div>`:''}${r.x?'<span class="m">상세 혜택</span>':''}</div>
-<div class="p">${!hi?'확인 중':many?`<i>${num(lo)}</i><i>~ ${num(hi)}원</i>`:num(hi)+'원'}</div>${Y?`<div class="y">${r.y?num(r.y)+'원':''}</div>`:''}<div class="t" data-l="${r.s?'일반':'정책 구간'}"><b>${esc(r.t)}</b></div>${A?`<div class="t a${r.s!==r.t?' d':''}" data-l="스쿨덤·65+·75+덤">${r.s?`<b>${esc(r.s)}</b>`:''}</div>`:''}`,c='r';
- return r.x?`<details><summary class="${c}">${a}</summary><dl>${r.x.map(e=>`<div><dt>${esc(e[0])}</dt><dd>${esc(e[1])}</dd></div>`).join('')}</dl></details>`:`<div class="${c}">${a}</div>`};
+// 요금제 한 줄. Y/A/I: 선택약정·KT 추가 구간·제공량 칸을 보일지
+const row=({v,lo,hi},Y,A,I)=>{const r=v[0],many=lo!==hi,m=r.m||[],opt=v.filter(e=>e.o),nm=e=>e.o||'기본';
+ // 옵션마다 제공량이 조금 다르면 목록 밑에 한 줄로 모아 적는다
+ const X=new Map();for(const e of v){const d=(e.m||[]).filter(z=>!m.includes(z)).join(', ');if(d)X.set(d,[...(X.get(d)||[]),nm(e)])}
+ const diff=[...X].map(([d,o])=>{const rest=v.map(nm).filter(z=>!o.includes(z));return rest.length<o.length?`${rest.join(', ')} 외 옵션은 ${d}`:`${o.join(', ')}: ${d}`});
+ const ops=!opt.length?'':many?`<ul>${v.map(e=>`<li>${esc(nm(e))}<b>${e.p?num(e.p):'확인 중'}</b></li>`).join('')}</ul>`:`<p class="op">${v.map(e=>`<span>${esc(nm(e))}</span>`).join(' · ')}</p>`;
+ const more=r.x?'<span class="m">상세 혜택</span>':'',info=(m.length||more?`<p>${esc(m.join(' · '))}${more}</p>`:'')+ops+diff.map(d=>`<p>${esc(d)}</p>`).join('');
+ const a=`<div class="n">${esc(r.b||r.n)}</div>${I?`<div class="i">${info}</div>`:''}<div class="p">${!hi?'확인 중':many?`<i>${num(lo)}</i><i>~ ${num(hi)}원</i>`:num(hi)+'원'}</div>${Y?`<div class="y">${r.y?num(r.y)+'원':''}</div>`:''}${A?`<div class="a${r.s&&r.s!==r.t?' d':''}">${r.s?`<b>${esc(r.s)}</b>`:''}</div>`:''}`;
+ return r.x?`<details><summary class="r">${a}</summary><dl>${r.x.map(e=>`<div><dt>${esc(e[0])}</dt><dd>${esc(e[1])}</dd></div>`).join('')}</dl></details>`:`<div class="r">${a}</div>`};
+// 이어지는 같은 구간은 한 묶음으로: 구간 이름은 왼쪽에 한 번만 나온다
+const groups=f=>{const G=[];for(const e of f){const t=e.v[0].t,l=G[G.length-1];l&&l.t===t?l.f.push(e):G.push({t,f:[e]})}return G};
 function draw(){
  if(!K.length)return;
  const Q=!!S.q.trim(),c=S.c;$('clr').hidden=!S.q;$('sort').value=S.sort;$('h1').textContent=Q?'요금제 검색':D[c].name+' 요금제별 정책 구간';
- $('tabs').innerHTML=K.map(k=>`<button data-k="${k}" aria-pressed="${k===c&&!Q}">${D[k].name}<small>${D[k].rows.length}</small></button>`).join('');
+ $('tabs').innerHTML=K.map(k=>`<button data-k="${k}" aria-pressed="${k===c&&!Q}">${D[k].name}</button>`).join('');
  const T=D[c].order.map(t=>[t,D[c].rows.filter(r=>r.t===t).length]).filter(e=>e[1]);if(!T.some(e=>e[0]===S.t))S.t='';
- const sc=$('tiers').scrollLeft;$('tiers').innerHTML=[['',D[c].rows.length],...T].map(([t,n])=>`<button data-t="${esc(t)}" aria-pressed="${t===S.t}">${t?esc(t):'모든 구간'}<span>${n}</span></button>`).join('');$('tiers').scrollLeft=sc;
- const ks=Q?K:[c],G=ks.map(k=>[k,D[k].rows.filter(r=>Q?hit(r):!S.t||r.t===S.t)]).filter(g=>g[1].length),all=G.flatMap(g=>g[1]),Y=all.some(r=>r.y),A=all.some(r=>r.s);
+ const sc=$('tiers').scrollLeft;$('tiers').innerHTML='<span>정책 구간</span>'+[[''],...T].map(([t])=>`<button data-t="${esc(t)}" aria-pressed="${t===S.t}">${t?esc(t):'모든 구간'}</button>`).join('');$('tiers').scrollLeft=sc;
+ const ks=Q?K:[c],G=ks.map(k=>[k,D[k].rows.filter(r=>Q?hit(r):!S.t||r.t===S.t)]).filter(g=>g[1].length),all=G.flatMap(g=>g[1]),Y=all.some(r=>r.y),A=all.some(r=>r.s),I=all.some(r=>r.m||r.o||r.x);
  let h='';
  for(const [k,R] of G){let f=D[k].order.flatMap(t=>fam(R.filter(r=>r.t===t)));
   if(S.sort!=='0')f.sort((a,b)=>S.sort==='1'?a.lo-b.lo:b.hi-a.hi);
   if(Q)h+=`<h3 class="co">${D[k].name}</h3>`;
-  h+=f.map(e=>row(e,Y,A)).join('')}
- document.body.className=(Q?'q':'')+(h?'':' none');$('tb').className=(Y?'y1 ':'')+(A?'k1':'');
- $('th').innerHTML=`<span>요금제</span><span class="e">월정액</span>${Y?'<span class="e">선택약정</span>':''}<span class="c">${A&&!Q?'정책 구간 (일반)':'정책 구간'}</span>${A?'<span class="c">스쿨덤·65+·75+덤</span>':''}`;
- $('basis').textContent=Q?label(month)+' · KT, SK, LG, SKY 전체에서 찾은 결과':D[c].date+' · '+(S.t?S.t+' ':'')+'요금제 '+all.length+'개';
+  h+=groups(f).map(g=>`<section class="g"><h2><span>${esc(g.t)}<small>요금제 ${g.f.reduce((n,e)=>n+e.v.length,0)}개</small></span></h2><div>${g.f.map(e=>row(e,Y,A,I)).join('')}</div></section>`).join('')}
+ document.body.className=(Q?'q':'')+(h?'':' none');$('tb').className=(Y?'y1 ':'')+(A?'k1 ':'')+(I?'':'i0');
+ $('th').innerHTML=`<span>${A&&!Q?'정책 구간 (일반)':'정책 구간'}</span><div><span>요금제</span>${I?'<span>제공량 · 옵션</span>':''}<span class="e">월정액</span>${Y?'<span class="e">선택약정</span>':''}${A?'<span class="al">스쿨덤·65+·75+덤</span>':''}</div>`;
+ $('basis').textContent=Q?label(month)+' · KT, SK, LG, SKY 전체에서 찾은 결과 · 부가세 포함':D[c].date+' · '+(S.t?S.t+' ':'')+'요금제 '+all.length+'개 · 부가세 포함';
  $('list').innerHTML=h||'<p class="msg">찾는 요금제가 없습니다. 검색어를 줄여 보세요.</p>';
 }
 const go=c=>{if(c!==S.c)S.t='';S.c=c;if(S.q){S.q='';$('q').value=''}draw()},setQ=v=>{S.q=v;draw()},on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b)});
 $('q').addEventListener('input',e=>setQ(e.target.value));
 $('clr').addEventListener('click',()=>{$('q').value='';setQ('');$('q').focus()});
 on('tabs',b=>{const k=b.dataset.k;go(k);$('tiers').scrollLeft=0;mark();$('tabs').querySelector(`[data-k=${k}]`).focus({preventScroll:true})});
-on('tiers',b=>{const t=b.dataset.t;S.t=S.t===t?'':t;draw();[...$('tiers').children].find(x=>x.dataset.t===t)?.focus({preventScroll:true})});
+on('tiers',b=>{const t=b.dataset.t;S.t=S.t===t?'':t;draw();const y=$('tb').getBoundingClientRect().top-$('tiers').offsetHeight-20;if(y<0)scrollBy(0,y);[...$('tiers').querySelectorAll('button')].find(x=>x.dataset.t===t)?.focus({preventScroll:true})});
 $('sort').addEventListener('change',e=>{S.sort=e.target.value;draw()});
 // 원본 표의 '37K 미만*' 별표는 설명이 없어 화면에서만 뺀다
 const cl=t=>t.replace(/\*$/,''),label=m=>`${m.slice(0,4)}년 ${+m.slice(5)}월`,mark=()=>{try{history.replaceState(null,'','#'+S.c+'-'+month)}catch{}};
@@ -147,5 +163,7 @@ $('mo').addEventListener('change',e=>openMonth(e.target.value));
 $('mp').addEventListener('click',()=>openMonth(M[M.indexOf(month)+1]));
 $('mn').addEventListener('click',()=>openMonth(M[M.indexOf(month)-1]));
 addEventListener('hashchange',()=>{const m=pick();S.t='';m===month?draw():openMonth(m)});
+for(const e of ['keydown','pointerdown'])addEventListener(e,x=>document.documentElement.classList.toggle('kb',e==='keydown'&&x.key==='Tab'||e==='keydown'&&document.documentElement.classList.contains('kb')),true);
+const tbar=new ResizeObserver(()=>document.documentElement.style.setProperty('--tb',$('tiers').offsetHeight+'px'));tbar.observe($('tiers'));
 init();
 }</script></body></html>
