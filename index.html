@@ -13,7 +13,7 @@ body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:15px/1.5 
 button,input,select{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none}button{cursor:pointer;padding:0;text-align:left}
 h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 :focus{outline:0}.kb :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-#app{display:grid;grid-template:var(--top) 1fr/76px 232px minmax(0,1fr);min-height:100vh}
+#app{display:grid;grid-template:var(--top) 1fr/65px 232px minmax(0,1fr);min-height:100vh}
 /* 위 줄 */
 .bar{grid-column:1/-1;position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;background:#fff;border-bottom:1px solid #d5d9de}
 .bar img{display:block;width:120px;height:auto}
@@ -22,8 +22,8 @@ h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 #clr{position:absolute;right:2px;top:0;width:40px;height:40px;text-align:center;font-size:20px}
 /* 통신사 */
 aside{position:sticky;top:var(--top);height:calc(100vh - var(--top));background:var(--rail);border-right:1px solid #d5d9de;padding:16px 10px}
-nav{display:grid;gap:4px}
-nav button{display:grid;place-items:center;height:44px;border-radius:10px;font-size:15px;font-weight:500}nav button:hover{background:#d5e9f4}nav button[aria-pressed=true]{background:var(--pri);color:#fff;font-weight:700}
+nav{display:grid;gap:4px;justify-items:center}
+nav button{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;font-size:15px;font-weight:500;color:#626c78}nav button:hover{background:#d5e9f4}nav [data-k=sky]{letter-spacing:-.06em}nav button[aria-pressed=true]{background:var(--pri);color:#fff;font-weight:700}
 /* 구간 목록 */
 .side{position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow-y:auto;scrollbar-width:thin;border-right:1px solid #d5d9de;padding:24px 20px}
 .mon{position:relative;margin-bottom:22px}
@@ -63,11 +63,11 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px 20px;margin:0;padding:16px;background:#f6f8fa}dt{font-size:13px;color:var(--sub)}dd{margin:1px 0 0}
 .msg{padding:70px 16px;text-align:center;color:var(--sub)}.msg button{display:block;margin:16px auto 0;min-height:44px;padding:0 20px;border-radius:8px;background:var(--pri);color:#fff;font-weight:600}
 body.q #tiers,body.none .th{display:none}body:is(.wait,.err) :is(#tiers,.th,.mon,#sort,.find){display:none}
-@media(max-width:1180px){#app{grid-template-columns:68px 176px minmax(0,1fr)}aside{padding-inline:7px}.side{padding:20px 10px}main{padding:22px 22px 48px}#tb{--g:96px;--c:180px 90px minmax(0,1fr)}#tb.y1{--c:150px 90px 80px minmax(0,1fr)}#tb.k1{--c:110px 90px 142px minmax(0,1fr)}#tb.y1.k1{--c:120px 90px 80px 142px minmax(0,1fr)}.th>span,.g>h2{padding-left:8px}.th>div,.r{padding-inline:8px;column-gap:12px}.i,.th .il{padding-left:12px}.a,.th .al{padding-left:14px}}
+@media(max-width:1180px){#app{grid-template-columns:65px 176px minmax(0,1fr)}.side{padding:20px 10px}main{padding:22px 22px 48px}#tb{--g:96px;--c:180px 90px minmax(0,1fr)}#tb.y1{--c:150px 90px 80px minmax(0,1fr)}#tb.k1{--c:110px 90px 142px minmax(0,1fr)}#tb.y1.k1{--c:120px 90px 80px 142px minmax(0,1fr)}.th>span,.g>h2{padding-left:8px}.th>div,.r{padding-inline:8px;column-gap:12px}.i,.th .il{padding-left:12px}.a,.th .al{padding-left:14px}}
 /* 휴대폰·좁은 창: 통신사는 아래 줄, 구간은 옆으로 넘기는 탭 */
 @media(max-width:860px){#app{display:block}.side{display:contents}
 .bar{position:static;padding:10px 16px;border:0}.bar img{width:96px}.find{flex:1}
-aside{position:fixed;z-index:5;inset:auto 0 0;height:auto;border:0;border-top:1px solid #d5d9de;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px))}nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav button{height:46px;font-size:16px}
+aside{position:fixed;z-index:5;inset:auto 0 0;height:auto;border:0;border-top:1px solid #d5d9de;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px))}nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav button{width:48px;height:48px;font-size:16px}
 .mon{margin:4px 16px 8px}.cal{padding:12px}.ms button{height:46px;font-size:15px}.yr button{width:44px;height:44px}
 #tiers{position:sticky;top:0;z-index:3;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:0 16px;background:#fff;border-bottom:1px solid #d5d9de}#tiers::-webkit-scrollbar{display:none}
 #tiers span{display:none}#tiers button{flex:none;height:46px;padding:0;font-size:15px;border-radius:0;white-space:nowrap;border-bottom:2px solid transparent}#tiers button:hover{background:none}#tiers [aria-pressed=true],#tiers [aria-pressed=true]:hover{background:none;border-bottom-color:var(--pri)}.kb #tiers button:focus-visible{outline-offset:-3px}
