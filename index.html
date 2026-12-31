@@ -55,7 +55,9 @@ h2{font-size:16px;font-weight:600}
 #bars button:hover u{filter:brightness(.94)}
 #bars.on button:not([aria-pressed=true]) u{opacity:.28}
 #bars button[aria-pressed=true]{color:var(--ink);font-weight:650;background:var(--card);box-shadow:0 10px 20px -8px light-dark(#0c1c2e33,#000)}
-@media(max-width:940px){.dash{grid-template-columns:minmax(0,1fr)}#cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.cc{padding:18px 16px;min-height:0;grid-template-columns:minmax(0,1fr)}.cc i{display:none}}
+#bars{scrollbar-width:none}#bars::-webkit-scrollbar{display:none}
+@media(max-width:1140px){.dash{grid-template-columns:minmax(0,1fr)}#cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.cc{min-height:0}}
+@media(max-width:900px){#cards{gap:12px}.cc{padding:18px 16px;grid-template-columns:minmax(0,1fr)}.cc i{display:none}}
 @media(max-width:760px){#app,main{border-radius:0}main{padding:22px 18px 40px;border-radius:0 0 32px 32px}#app{min-height:100vh}.find{width:100%}h1{flex:1 1 200px;margin:0}.mon{order:3}.find{order:4;flex:1 1 180px}.dash{margin-top:22px;gap:12px}}
 @media(max-width:560px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cc{border-radius:22px;padding:16px}.cc em{margin-top:6px;font-size:28px}.cc{gap:8px}#panel{border-radius:22px;padding:16px 16px 8px}}
 </style>
